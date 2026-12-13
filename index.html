@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eslam Wael – Portfolio</title>
+<meta name="claude:search" content="Animated personal portfolio of Eslam Wael, a first-year computer science student in Egypt. Full-screen slides that scroll like a presentation, neon colors, his cut-out portrait, skills, projects, a Cisco certificate and contact links. Light and dark themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Eslam Wael – computer science student, C++ learner and builder.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚡%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#0b0618;--surface:#17102e;--ink:#fff;--mute:#c4b8e6;--line:#34285c;--a:#7b2cff;--b:#ff2e93;--cy:#00e5ff;--li:#c6ff1a;--or:#ff8a00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff4fa;--surface:#fff;--ink:#1a0b3b;--mute:#5b4b86;--line:#e9d6f5;color-scheme:light}}
+:root[data-theme="light"]{--bg:#fff4fa;--surface:#fff;--ink:#1a0b3b;--mute:#5b4b86;--line:#e9d6f5;color-scheme:light}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;margin:0;line-height:1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px;border-radius:8px}
+.bl{position:fixed;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none;z-index:0;transition:background-color 1.1s}
+.b1{width:60vmax;height:60vmax;left:-20vmax;top:-15vmax;background:var(--a)}
+.b2{width:55vmax;height:55vmax;right:-22vmax;bottom:-18vmax;background:var(--b)}
+.b3{width:30vmax;height:30vmax;left:40%;top:30%;background:var(--cy);opacity:.28}
+#bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--cy),var(--li),var(--or),var(--b));z-index:20}
+.top{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.top b{font:800 20px "Bricolage Grotesque",sans-serif}
+#theme{border:2px solid var(--line);background:var(--surface);color:var(--ink);width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer}
+.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:12px}
+.dots a{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);opacity:.5;transition:.3s}
+.dots a.on{background:linear-gradient(var(--cy),var(--b));border-color:transparent;opacity:1;transform:scale(1.5)}
+.slide{position:relative;z-index:1;min-height:100svh;scroll-snap-align:start;display:flex;align-items:center;padding:90px max(24px,6vw) 60px;overflow:hidden}
+.slide>.in{width:100%;max-width:1060px;margin:0 auto}
+.num{position:absolute;right:5vw;bottom:-3vw;font:800 clamp(120px,26vw,330px)/1 "Bricolage Grotesque",sans-serif;color:transparent;-webkit-text-stroke:2px var(--line);opacity:.8;z-index:-1;user-select:none}
+.r{opacity:0;transform:translateY(60px) scale(.96);filter:blur(10px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1),filter .8s}
+.slide.on .r{opacity:1;transform:none;filter:none}
+.slide.on .r:nth-child(2){transition-delay:.12s}.slide.on .r:nth-child(3){transition-delay:.24s}.slide.on .r:nth-child(4){transition-delay:.36s}.slide.on .r:nth-child(5){transition-delay:.48s}
+h1{font-size:clamp(54px,12vw,140px);font-weight:800;letter-spacing:-.04em;background:linear-gradient(100deg,var(--cy),var(--li),var(--or),var(--b),var(--a),var(--cy));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+@keyframes flow{to{background-position:-300% 0}}
+h2{font-size:clamp(40px,8vw,84px);font-weight:800;letter-spacing:-.03em;margin-bottom:34px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hi{font-weight:700;font-size:20px;color:var(--li);margin:0 0 12px}
+.lead{font-size:clamp(19px,2.6vw,25px);max-width:30ch;margin:22px 0 30px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{padding:15px 26px;border-radius:14px;font-weight:700;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn.p{background:linear-gradient(100deg,var(--b),var(--or));color:#fff;box-shadow:0 12px 30px -8px var(--b)}
+.btn.s{border:2px solid var(--cy);color:var(--cy)}
+.face{position:relative;justify-self:center;width:100%;max-width:400px}
+.face::before{content:"";position:absolute;inset:-14px;border-radius:34px;background:conic-gradient(from 0deg,var(--cy),var(--li),var(--or),var(--b),var(--a),var(--cy));animation:spin 6s linear infinite;filter:blur(2px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.face .card{position:relative;background:radial-gradient(circle at 70% 18%,var(--li),transparent 38%),linear-gradient(160deg,var(--cy),var(--a) 55%,var(--b));border-radius:26px;overflow:hidden;animation:float 5s ease-in-out infinite;display:flex;justify-content:center;align-items:flex-end;aspect-ratio:4/5}.face .card::after{content:"EW";position:absolute;left:-4%;top:4%;font:800 150px/1 "Bricolage Grotesque",sans-serif;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.45)}
+@keyframes float{50%{transform:translateY(-12px) rotate(1.2deg)}}
+.face img{position:relative;z-index:1;display:block;height:100%;width:auto}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:36px}
+.about p{margin:0 0 16px;font-size:20px;max-width:48ch}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{padding:18px 22px;margin-bottom:12px;border-radius:16px;background:var(--surface);border-left:6px solid var(--cy);display:flex;justify-content:space-between;gap:12px}
+.facts li:nth-child(2){border-color:var(--li)}.facts li:nth-child(3){border-color:var(--or)}.facts li:nth-child(4){border-color:var(--b)}
+.facts span{color:var(--mute)}.facts b{text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:14px;padding:0;margin:0;list-style:none}
+.chips li{padding:14px 24px;border-radius:999px;font-weight:700;font-size:19px;color:#10061f;background:var(--cy);transition:transform .25s}
+.chips li:hover{transform:scale(1.1) rotate(-3deg)}
+.chips li:nth-child(5n+2){background:var(--li)}.chips li:nth-child(5n+3){background:var(--or)}.chips li:nth-child(5n+4){background:var(--b);color:#fff}.chips li:nth-child(5n){background:var(--a);color:#fff}
+.note{color:var(--mute);margin-top:26px}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.pc{background:var(--surface);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;border:2px solid transparent;background-image:linear-gradient(var(--surface),var(--surface)),linear-gradient(135deg,var(--cy),var(--b));background-origin:border-box;background-clip:padding-box,border-box;transition:transform .3s}
+.pc:hover{transform:translateY(-8px) rotate(-.8deg)}
+.pc h3{font-size:28px}.pc p{margin:0;color:var(--mute)}
+.pc a{margin-top:auto;font-weight:700;color:var(--li);text-decoration:none}
+.cert{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.cert button{padding:0;border:0;border-radius:18px;overflow:hidden;background:#fff;cursor:zoom-in;display:block;width:100%;box-shadow:12px 12px 0 var(--b),24px 24px 0 var(--a);transition:transform .3s}
+.cert button:hover{transform:translate(-4px,-4px)}
+.cert img{display:block;width:100%;height:auto}
+.cert h3{font-size:34px;margin-bottom:12px}.cert p{margin:0 0 10px;color:var(--mute)}
+dialog{border:0;padding:0;background:none;max-width:min(96vw,1100px)}
+dialog::backdrop{background:rgba(5,2,15,.85)}
+dialog img{display:block;width:100%;border-radius:12px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.contact a{display:block;padding:28px;border-radius:22px;text-decoration:none;color:#10061f;transition:transform .3s}
+.contact a:hover{transform:translateY(-8px) scale(1.03)}
+.contact a:nth-child(1){background:var(--li)}.contact a:nth-child(2){background:var(--cy)}.contact a:nth-child(3){background:var(--or)}
+.contact b{display:block;font:800 28px "Bricolage Grotesque",sans-serif;margin-bottom:6px}
+.contact span{overflow-wrap:anywhere;font-weight:500}
+.copy{margin-top:40px;color:var(--mute);font-size:15px}
+.curtain{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:linear-gradient(120deg,var(--a),var(--b),var(--or));animation:lift 1s cubic-bezier(.7,0,.2,1) 1.7s forwards}
+.curtain h2{margin:0;color:#fff;animation:pop 1.4s both}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}40%,80%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.1)}}
+@keyframes lift{to{transform:translateY(-101%);visibility:hidden}}
+@media(max-width:760px){.hero,.about,.cert{grid-template-columns:1fr}.face{max-width:280px;order:-1}.dots{right:8px}.slide{padding-top:80px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r{opacity:1;transform:none;filter:none}.curtain{display:none}h1{background-position:0 0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="curtain" aria-hidden="true"><h2>Eslam Wael</h2></div>
+<div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div>
+<div id="bar"></div>
+<div class="top"><b>EW</b><button id="theme" aria-label="Switch light or dark theme">🌓</button></div>
+<nav class="dots" aria-label="Slides"><a href="#s1" aria-label="Home"></a><a href="#s2" aria-label="About"></a><a href="#s3" aria-label="Skills"></a><a href="#s4" aria-label="Projects"></a><a href="#s5" aria-label="Certificate"></a><a href="#s6" aria-label="Contact"></a></nav>
+
+<main>
+<section class="slide on" id="s1" data-a="#7b2cff" data-b="#ff2e93"><span class="num">1</span><div class="in hero">
+<div>
+<p class="hi r">Hi, I’m</p>
+<h1 class="r">Eslam Wael</h1>
+<p class="lead r">First-year computer science student. I’m learning C++ and building real projects on GitHub.</p>
+<div class="btns r"><a class="btn p" href="#s4">See my projects</a><a class="btn s" href="mailto:eslamwaelzobad121@gmail.com">Email me</a></div>
+</div>
+<div class="face r"><div class="card"><img src="images/me.webp" alt="Eslam Wael in a black suit" width="555" height="795"></div></div>
+</div></section>
+
+<section class="slide" id="s2" data-a="#00b8d9" data-b="#7b2cff"><span class="num">2</span><div class="in">
+<h2 class="r">About me</h2>
+<div class="about r">
+<div>
+<p>I study Computers and Information at Innovation University. I like turning a problem into a working program, then explaining it clearly to other people.</p>
+<p>I often prepare presentations that explain technical topics to my classmates. My goal is an internship in computer science in my second or third year.</p>
+</div>
+<ul class="facts">
+<li><span>University</span><b>Innovation University</b></li>
+<li><span>Faculty</span><b>Computers and Information</b></li>
+<li><span>Year</span><b>First year</b></li>
+<li><span>Languages</span><b>Arabic, English</b></li>
+</ul>
+</div>
+</div></section>
+
+<section class="slide" id="s3" data-a="#ff8a00" data-b="#ff2e93"><span class="num">3</span><div class="in">
+<h2 class="r">Skills</h2>
+<ul class="chips r"><li>C++ (learning now)</li><li>Computer hardware basics</li><li>Digital logic</li><li>Number systems</li><li>Visual Studio</li><li>Git and GitHub</li><li>PowerPoint presentations</li></ul>
+<p class="note r">This list grows as I finish new courses and projects.</p>
+</div></section>
+
+<section class="slide" id="s4" data-a="#c6ff1a" data-b="#00b8d9"><span class="num">4</span><div class="in">
+<h2 class="r">Projects</h2>
+<div class="projects r">
+<article class="pc"><h3>Innovation University Attendance</h3><p>An attendance program for the Faculty of Computers. Instructors record attendance, and the data stays in one place.</p><a href="https://github.com/eslamwaelzobad121-ship-it">View on GitHub</a></article>
+<article class="pc"><h3>More projects coming</h3><p>I’m adding my C++ practice and course projects to GitHub as I finish them.</p><a href="https://github.com/eslamwaelzobad121-ship-it">Follow my GitHub</a></article>
+</div>
+</div></section>
+
+<section class="slide" id="s5" data-a="#ff2e93" data-b="#7b2cff"><span class="num">5</span><div class="in">
+<h2 class="r">Certificate</h2>
+<div class="cert r">
+<button type="button" id="open" aria-label="Open certificate full size"><img src="images/certificate.jpg" alt="Cisco Networking Academy certificate: Computer Hardware Basics, awarded to Eslam Wael, 5 December 2026"></button>
+<div>
+<h3>Computer Hardware Basics</h3>
+<p>Cisco Networking Academy, offered through Innovation University.</p>
+<p>Completed on 5 December 2026. Instructor: Ahmed Salama.</p>
+<p>Tap the certificate to see it full size.</p>
+</div>
+</div>
+<dialog id="dlg"><img id="big" alt="Certificate, full size"></dialog>
+</div></section>
+
+<section class="slide" id="s6" data-a="#00e5ff" data-b="#c6ff1a"><span class="num">6</span><div class="in">
+<h2 class="r">Let’s talk</h2>
+<div class="contact r">
+<a href="mailto:eslamwaelzobad121@gmail.com"><b>Email</b><span>eslamwaelzobad121@gmail.com</span></a>
+<a href="https://www.linkedin.com/in/eslam-wael-49047a389" target="_blank" rel="noopener"><b>LinkedIn</b><span>eslam-wael-49047a389</span></a>
+<a href="https://github.com/eslamwaelzobad121-ship-it" target="_blank" rel="noopener"><b>GitHub</b><span>eslamwaelzobad121-ship-it</span></a>
+</div>
+<p class="copy r">© 2026 Eslam Wael</p>
+</div></section>
+</main>
+
+<script>
+(function(){
+var R=document.documentElement,S=[].slice.call(document.querySelectorAll('.slide')),D=[].slice.call(document.querySelectorAll('.dots a'));
+try{var t=localStorage.getItem('theme');if(t)R.setAttribute('data-theme',t)}catch(e){}
+document.getElementById('theme').onclick=function(){var cur=R.getAttribute('data-theme');var dark=cur?cur==='dark':!matchMedia('(prefers-color-scheme: light)').matches;var n=dark?'light':'dark';R.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}};
+var d=document.getElementById('dlg'),big=document.getElementById('big');
+document.getElementById('open').onclick=function(){big.src=document.querySelector('#open img').src;d.showModal()};
+d.onclick=function(){d.close()};
+function act(s){S.forEach(function(x,i){D[i].classList.toggle('on',x===s)});R.style.setProperty('--a',s.dataset.a);R.style.setProperty('--b',s.dataset.b)}
+act(S[0]);
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');if(e.intersectionRatio>.45)act(e.target)}})},{threshold:[.2,.5]});
+S.forEach(function(s){io.observe(s)});
+}else{S.forEach(function(s){s.classList.add('on')})}
+var bar=document.getElementById('bar'),b1=document.querySelector('.b1'),b2=document.querySelector('.b2'),tk=false;
+addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){var y=scrollY,m=R.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?y/m:0)+')';b1.style.transform='translate('+(y*.05)+'px,'+(y*.18)+'px)';b2.style.transform='translate('+(-y*.06)+'px,'+(-y*.12)+'px)';tk=false})},{passive:true});
+})();
+</script>
+</body>
+</html>
